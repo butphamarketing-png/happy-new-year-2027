@@ -136,14 +136,14 @@ export function GreetingExperience() {
       <FestiveBackdrop />
       <Fireworks active={fireworks} />
 
-      <header className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5">
         <BrandLockup compact />
         <Badge className="border-gold/30 bg-gold/15 text-gold">
           Tết Tây 2027
         </Badge>
       </header>
 
-      <main className="relative z-30 mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 pb-16">
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 pb-16">
         <section className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="text-xs tracking-[0.28em] text-gold uppercase">
@@ -154,9 +154,9 @@ export function GreetingExperience() {
               <span className="mt-1 block text-gold">2027</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-violet-100/85 sm:text-lg">
-              {salutation}. Cảm ơn Quý vị đã tin tưởng Bứt Phá Marketing. Năm
-              mới, chúng tôi tiếp tục đồng hành để doanh nghiệp tăng khách, vững
-              thương hiệu và đo được kết quả.
+              {tone === "than-mat"
+                ? `${salutation}. Cảm ơn anh/chị đã tin tưởng Bứt Phá Marketing. Năm mới, chúng tôi tiếp tục đồng hành để doanh nghiệp tăng khách, vững thương hiệu và đo được kết quả.`
+                : `${salutation}. Cảm ơn Quý vị đã tin tưởng Bứt Phá Marketing. Năm mới, chúng tôi tiếp tục đồng hành để doanh nghiệp tăng khách, vững thương hiệu và đo được kết quả.`}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button
@@ -235,7 +235,7 @@ export function GreetingExperience() {
                         key={option.id}
                         type="button"
                         onClick={() => setTone(option.id)}
-                        className={`rounded-xl border px-3 py-3 text-left transition ${
+                        className={`rounded-xl border px-3 py-3 text-left whitespace-normal transition ${
                           selected
                             ? "border-gold/50 bg-gold/10"
                             : "border-white/10 bg-white/4 hover:bg-white/8"
@@ -266,8 +266,9 @@ export function GreetingExperience() {
               ) : null}
               {!name ? (
                 <p className="text-xs text-violet-100/60">
-                  Chưa nhập tên — thiệp đang dùng lời chúc chung cho Quý khách
-                  hàng.
+                  {tone === "than-mat"
+                    ? "Chưa nhập tên — thiệp đang dùng lời chúc chung, gọi anh/chị."
+                    : "Chưa nhập tên — thiệp đang dùng lời chúc chung cho Quý khách hàng."}
                 </p>
               ) : null}
             </CardContent>
@@ -405,7 +406,7 @@ export function GreetingExperience() {
         </section>
       </main>
 
-      <footer className="relative z-30 border-t border-white/8 px-5 py-6 text-center text-sm text-violet-100/60">
+      <footer className="relative z-10 border-t border-white/8 px-5 py-6 text-center text-sm text-violet-100/60">
         © 2027 {BRAND.name} · Kết nối thương hiệu — Tăng trưởng bền vững
       </footer>
     </div>
@@ -421,7 +422,7 @@ function BrandLockup({ compact = false }: { compact?: boolean }) {
         width={compact ? 44 : 88}
         height={compact ? 44 : 88}
         className={compact ? "size-11 object-contain" : "size-[5.5rem] object-contain"}
-        preload
+        preload={!compact ? true : undefined}
       />
       <div className={compact ? "text-left" : "text-center"}>
         <p className="text-sm font-semibold tracking-[0.18em] text-white uppercase">

@@ -130,7 +130,7 @@ export function Fireworks({ active }: { active: boolean }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-20"
+      className="pointer-events-none fixed inset-0 z-[1]"
     />
   );
 }
