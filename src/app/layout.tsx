@@ -17,7 +17,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "Chúc mừng năm mới 2027 | Bứt Phá Marketing",
   description:
-    "Bứt Phá Marketing gửi lời chúc Tết Tây 2027 đến Quý khách hàng: an khang, thịnh vượng và tăng trưởng bền vững.",
+    "Bứt Phá Marketing kính chúc Quý khách hàng và Quý đối tác năm 2027 an khang, thịnh vượng, vạn sự như ý.",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
       </head>
-      <body className="min-h-full bg-[#08090c] font-sans text-white">
+      <body className="min-h-full bg-[#140c22] font-sans text-ivory">
         {children}
       </body>
     </html>

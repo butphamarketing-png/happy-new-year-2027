@@ -1,13 +1,5 @@
-import { Suspense } from "react";
-import {
-  GreetingExperience,
-  GreetingFallback,
-} from "@/components/greeting-experience";
+import { LandingPage } from "@/components/landing/landing-page";
 
 export default function Home() {
-  return (
-    <Suspense fallback={<GreetingFallback />}>
-      <GreetingExperience />
-    </Suspense>
-  );
+  return <LandingPage />;
 }

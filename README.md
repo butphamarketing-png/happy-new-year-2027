@@ -1,32 +1,26 @@
-# Chúc Tết Tây 2027 — Bứt Phá Marketing
+# Landing Page năm mới 2027 — Bứt Phá Marketing
 
-Giao diện thiệp chúc năm mới Dương lịch dành cho khách hàng của Bứt Phá Marketing.
-
-Khách mở thiệp, xem lời chúc, đếm ngược giao thừa theo giờ Việt Nam, cá nhân hóa theo tên doanh nghiệp và sao chép lời chúc hoặc link đã gắn tên.
+Landing page một trang gửi lời chúc năm mới 2027 đến khách hàng và đối tác của Bứt Phá Marketing.
 
 ## Cách dùng
 
-1. Mở thiệp chúc.
-2. Nhập tên khách hàng hoặc doanh nghiệp, chọn giọng trang trọng hoặc thân mật.
-3. Bấm **Cập nhật thiệp**.
-4. Sao chép lời chúc hoặc link dạng `/?ten=Ten-khach` để gửi Zalo, email.
+1. Mở trang và xem phần đầu với skyline đêm.
+2. Bấm **Bắt đầu trải nghiệm** để nghe lời chúc.
+3. Dùng trình phát để tạm dừng, tua, hoặc tắt âm thanh.
+4. Cào thẻ may mắn để nhận lời chúc ngẫu nhiên.
+5. Bấm **Chia sẻ lời chúc** để gửi qua Web Share hoặc sao chép nội dung.
+
+Trang không có menu điều hướng và không có đồng hồ đếm ngược.
 
 ## Chạy local
 
 ```bash
 npm install
-npm run dev
-```
-
-Mở [http://127.0.0.1:43127](http://127.0.0.1:43127) nếu bạn chạy đúng cổng trong lệnh dưới đây:
-
-```bash
 npx next dev -H 127.0.0.1 -p 43127
 ```
 
-## Liên hệ trên thiệp
+## Tài nguyên
 
-- Hotline: 093.741.7982
-- Zalo: [zalo.me/0937417982](https://zalo.me/0937417982)
-- Email: butphamarketing@gmail.com
-- Website: [butphamarketing.com](https://www.butphamarketing.com)
+- Logo gốc: `public/logo.png`
+- Lời chúc: `public/audio/loi-chuc-2027.mp3`
+- Skyline: `public/skyline.jpg`
