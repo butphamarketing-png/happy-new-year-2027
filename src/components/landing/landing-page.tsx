@@ -285,23 +285,27 @@ export function LandingPage() {
       </section>
 
       <section className="section-shell">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center">
+          <Reveal>
             <div className="gold-rule" />
             <h2 className="mt-6 font-heading text-3xl text-champagne sm:text-4xl">
               TRÂN TRỌNG CẢM ƠN!
             </h2>
+          </Reveal>
+          <Reveal delay={90}>
             <p className="mt-6 text-sm leading-8 text-ivory/82 sm:text-base">
               Bứt Phá Marketing chân thành cảm ơn Quý khách hàng và Quý đối tác
               đã tin tưởng, lựa chọn và đồng hành cùng chúng tôi trong suốt
               chặng đường vừa qua.
             </p>
+          </Reveal>
+          <Reveal delay={160}>
             <blockquote className="mt-6 text-base leading-8 text-champagne italic sm:text-lg">
               “Sự tin tưởng của Quý vị chính là động lực để chúng tôi không
               ngừng sáng tạo và bứt phá mỗi ngày.”
             </blockquote>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
       <section className="section-shell">
@@ -337,34 +341,40 @@ export function LandingPage() {
 
       <section className="section-shell">
         <div className="mx-auto grid w-full max-w-5xl items-start gap-10 lg:grid-cols-2">
-          <Reveal>
-            <div>
+          <div>
+            <Reveal>
               <h2 className="text-xl font-semibold tracking-[0.16em] text-ivory">
                 THẺ MAY MẮN
               </h2>
               <p className="mt-3 text-sm text-ivory/68">
                 Cào để khám phá lời chúc bất ngờ!
               </p>
+            </Reveal>
+            <Reveal delay={100}>
               <div className="mt-6">
                 <LuckyCard />
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
-          <Reveal delay={80}>
-            <div id="ket-lai" className="closing-panel relative overflow-hidden">
-              <ClosingSparkle active={closingVisible} />
-              <div className="relative z-10">
+          <div id="ket-lai" className="closing-panel relative overflow-hidden">
+            <ClosingSparkle active={closingVisible} />
+            <div className="relative z-10">
+              <Reveal>
                 <h2 className="font-heading text-[1.45rem] leading-snug text-champagne sm:text-[2rem]">
                   <span className="block">CÙNG NHAU VIẾT TIẾP</span>
                   <span className="mt-1 block">NHỮNG THÀNH CÔNG MỚI!</span>
                 </h2>
+              </Reveal>
+              <Reveal delay={90}>
                 <p className="mt-5 text-sm leading-7 text-ivory/78">
                   Kính chúc Quý khách hàng và Quý đối tác một năm 2027:
                 </p>
                 <p className="mt-3 text-sm font-semibold tracking-[0.12em] text-ivory">
                   AN KHANG – THỊNH VƯỢNG – VẠN SỰ NHƯ Ý.
                 </p>
+              </Reveal>
+              <Reveal delay={160}>
                 <Button
                   size="lg"
                   variant="outline"
@@ -377,26 +387,28 @@ export function LandingPage() {
                 {shareNote ? (
                   <p className="mt-3 text-sm text-champagne">{shareNote}</p>
                 ) : null}
-              </div>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <footer className="px-5 pt-6 pb-12 text-center">
-        <Image
-          src="/logo.png"
-          alt="Logo Bứt Phá Marketing"
-          width={72}
-          height={72}
-          className="mx-auto size-[72px] object-contain"
-        />
-        <p className="mt-3 text-[13px] font-semibold tracking-[0.28em] text-ivory">
-          {BRAND.name}
-        </p>
-        <p className="mx-auto mt-2 max-w-xs text-xs leading-6 tracking-[0.12em] text-ivory/58 sm:max-w-none sm:tracking-[0.16em]">
-          {BRAND.footerLine}
-        </p>
+        <Reveal>
+          <Image
+            src="/logo.png"
+            alt="Logo Bứt Phá Marketing"
+            width={72}
+            height={72}
+            className="mx-auto size-[72px] object-contain"
+          />
+          <p className="mt-3 text-[13px] font-semibold tracking-[0.28em] text-ivory">
+            {BRAND.name}
+          </p>
+          <p className="mx-auto mt-2 max-w-xs text-xs leading-6 tracking-[0.12em] text-ivory/58 sm:max-w-none sm:tracking-[0.16em]">
+            {BRAND.footerLine}
+          </p>
+        </Reveal>
       </footer>
     </div>
   );

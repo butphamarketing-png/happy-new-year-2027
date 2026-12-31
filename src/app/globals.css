@@ -301,10 +301,10 @@
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(28px);
   transition:
-    opacity 560ms ease,
-    transform 560ms ease;
+    opacity 720ms ease,
+    transform 720ms ease;
 }
 
 .reveal-in {

@@ -8,7 +8,8 @@ Landing page một trang gửi lời chúc năm mới 2027 đến khách hàng v
 2. Nếu trình duyệt chặn tự phát, chạm vào trang để nghe.
 3. Dùng trình phát để tạm dừng, tua, hoặc tắt âm thanh. Nút **Bắt đầu trải nghiệm** đưa xuống phần lời chúc.
 4. Cào thẻ may mắn để nhận lời chúc ngẫu nhiên.
-5. Bấm **Chia sẻ lời chúc** để gửi qua Web Share hoặc sao chép nội dung.
+5. Lướt xuống: chữ và ảnh từng phần hiện ra khi tới đúng đoạn đó.
+6. Bấm **Chia sẻ lời chúc** để gửi qua Web Share hoặc sao chép nội dung.
 
 Trang không có menu điều hướng và không có đồng hồ đếm ngược.
 
