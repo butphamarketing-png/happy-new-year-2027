@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { AudioPlayer } from "@/components/landing/audio-player";
 import { ClosingSparkle } from "@/components/landing/closing-sparkle";
 import { LuckyCard } from "@/components/landing/lucky-card";
+import { OpeningFireworks } from "@/components/landing/opening-fireworks";
 import { Reveal } from "@/components/landing/reveal";
 import { AUDIO_SRC, BRAND, SHARE_TEXT, WISH_CARDS } from "@/lib/content";
 
@@ -172,6 +173,7 @@ export function LandingPage() {
           />
         </div>
         <div className="hero-overlay" />
+        <OpeningFireworks />
 
         <header className="relative z-10 px-5 pt-8 pb-2 text-center sm:pt-10">
           <Image

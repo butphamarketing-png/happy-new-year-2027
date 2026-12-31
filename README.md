@@ -4,7 +4,7 @@ Landing page một trang gửi lời chúc năm mới 2027 đến khách hàng v
 
 ## Cách dùng
 
-1. Mở trang và xem phần đầu với skyline đêm.
+1. Mở trang: pháo hoa chào năm mới chạy vài giây trên phần đầu, rồi skyline đêm hiện ra.
 2. Bấm **Bắt đầu trải nghiệm** để nghe lời chúc.
 3. Dùng trình phát để tạm dừng, tua, hoặc tắt âm thanh.
 4. Cào thẻ may mắn để nhận lời chúc ngẫu nhiên.
