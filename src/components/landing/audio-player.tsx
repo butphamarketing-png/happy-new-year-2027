@@ -14,6 +14,7 @@ export function AudioPlayer({
   started,
   playing,
   muted,
+  waitingForTap,
   currentTime,
   duration,
   onTogglePlay,
@@ -23,6 +24,7 @@ export function AudioPlayer({
   started: boolean;
   playing: boolean;
   muted: boolean;
+  waitingForTap: boolean;
   currentTime: number;
   duration: number;
   onTogglePlay: () => void;
@@ -38,7 +40,6 @@ export function AudioPlayer({
           type="button"
           className="audio-play"
           onClick={onTogglePlay}
-          disabled={!started}
           aria-label={playing ? "Tạm dừng lời chúc" : "Phát lời chúc"}
         >
           {playing ? <Pause className="size-4" /> : <Play className="size-4 translate-x-px" />}
@@ -77,7 +78,6 @@ export function AudioPlayer({
               min={0}
               max={1000}
               value={Math.round(progress * 1000)}
-              disabled={!started}
               onChange={(event) => onSeek(Number(event.target.value) / 1000)}
               className="audio-range"
             />
@@ -88,15 +88,14 @@ export function AudioPlayer({
           type="button"
           className="audio-mute"
           onClick={onToggleMute}
-          disabled={!started}
           aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
         >
           {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
         </button>
       </div>
-      {!started ? (
+      {!started && !waitingForTap ? (
         <p className="mt-3 text-center text-xs text-ivory/55">
-          Nhấn Bắt đầu trải nghiệm để nghe lời chúc.
+          Lời chúc đang được mở.
         </p>
       ) : null}
     </div>

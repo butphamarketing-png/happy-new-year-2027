@@ -26,6 +26,7 @@ const ICONS = {
 
 export function LandingPage() {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const greetingStartedRef = useRef(false);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -34,6 +35,7 @@ export function LandingPage() {
   const [parallax, setParallax] = useState(0);
   const [shareNote, setShareNote] = useState("");
   const [closingVisible, setClosingVisible] = useState(false);
+  const [waitingForTap, setWaitingForTap] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -56,6 +58,46 @@ export function LandingPage() {
       audio.removeEventListener("play", sync);
       audio.removeEventListener("pause", sync);
       audio.removeEventListener("ended", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    let cancelled = false;
+
+    const stopUnlock = () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+
+    const beginGreeting = async () => {
+      if (greetingStartedRef.current) return;
+      try {
+        audio.muted = false;
+        await audio.play();
+        if (cancelled) return;
+        greetingStartedRef.current = true;
+        stopUnlock();
+        setStarted(true);
+        setWaitingForTap(false);
+      } catch {
+        if (!cancelled) setWaitingForTap(true);
+      }
+    };
+
+    function unlock() {
+      void beginGreeting();
+    }
+
+    void beginGreeting();
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+
+    return () => {
+      cancelled = true;
+      stopUnlock();
     };
   }, []);
 
@@ -89,13 +131,16 @@ export function LandingPage() {
     if (!audio) return;
     try {
       await audio.play();
+      greetingStartedRef.current = true;
+      setStarted(true);
+      setWaitingForTap(false);
     } catch {
       setPlaying(false);
+      setWaitingForTap(true);
     }
   };
 
   const startExperience = async () => {
-    setStarted(true);
     await playAudio();
     document.getElementById("loi-chuc")?.scrollIntoView({
       behavior: "smooth",
@@ -105,7 +150,7 @@ export function LandingPage() {
 
   const togglePlay = async () => {
     const audio = audioRef.current;
-    if (!audio || !started) return;
+    if (!audio) return;
     if (audio.paused) {
       await playAudio();
     } else {
@@ -115,16 +160,18 @@ export function LandingPage() {
 
   const toggleMute = () => {
     const audio = audioRef.current;
-    if (!audio || !started) return;
+    if (!audio) return;
     audio.muted = !audio.muted;
     setMuted(audio.muted);
   };
 
   const seek = (ratio: number) => {
     const audio = audioRef.current;
-    if (!audio || !started || !audio.duration) return;
+    if (!audio || !audio.duration) return;
     audio.currentTime = ratio * audio.duration;
     setCurrentTime(audio.currentTime);
+    greetingStartedRef.current = true;
+    setStarted(true);
   };
 
   const shareGreeting = async () => {
@@ -156,7 +203,7 @@ export function LandingPage() {
 
   return (
     <div className="landing">
-      <audio ref={audioRef} src={AUDIO_SRC} preload="metadata" />
+      <audio ref={audioRef} src={AUDIO_SRC} preload="auto" playsInline />
 
       <section className="hero relative isolate overflow-hidden">
         <div
@@ -215,6 +262,9 @@ export function LandingPage() {
           >
             BẮT ĐẦU TRẢI NGHIỆM
           </Button>
+          <p className="mt-4 min-h-5 text-sm text-champagne">
+            {waitingForTap ? "Chạm vào trang để nghe lời chúc." : ""}
+          </p>
         </div>
       </section>
 
@@ -224,6 +274,7 @@ export function LandingPage() {
             started={started}
             playing={playing}
             muted={muted}
+            waitingForTap={waitingForTap}
             currentTime={currentTime}
             duration={duration}
             onTogglePlay={togglePlay}
